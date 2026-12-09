@@ -47,9 +47,8 @@ namespace KTLang.Runtime
         /// </summary>
         public void Assign(string name, KTLangType? value)
         {
-            if (_vars.ContainsKey(name))
+            if (_vars.TryGetValue(name, out KTLangVariable? variable))
             {
-                var variable = _vars[name];
                 if (variable.Constant)
                     throw new Exception($"Cannot modify constant variable '{name}'");
 
