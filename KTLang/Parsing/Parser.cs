@@ -87,6 +87,9 @@ namespace KTLang.Parsing
             if (Match(TokenType.If))
                 return If();
 
+            if (Match(TokenType.Try))
+                return Try();
+
             if (Match(TokenType.While))
                 return While();
 
@@ -97,6 +100,21 @@ namespace KTLang.Parsing
                 return Return();
 
             return ExpressionStatement();
+        }
+
+        private TryStatement Try()
+        {
+            var tryBranch = Statement();
+
+            Consume(TokenType.Catch, "Expected 'catch' after 'try'");
+            var catchBranch = Statement();
+
+            Statement? finallyBranch = null;
+
+            if (Match(TokenType.Finally))
+                finallyBranch = Statement();
+
+            return new TryStatement(tryBranch, catchBranch, finallyBranch);
         }
 
         private ImportStatement Import()

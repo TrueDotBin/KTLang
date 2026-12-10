@@ -76,6 +76,20 @@ namespace KTLang.TestApp
             {
                 Console.WriteLine($"{indent}Import: {importStmt.Name?.RawString}");
             }
+            else if (stmt is TryStatement tryStmt)
+            {
+                Console.WriteLine($"{indent}Try:");
+                PrintAst(tryStmt.TryBranch, indent + "    ");
+
+                Console.WriteLine($"{indent}Catch:");
+                PrintAst(tryStmt.CatchBranch, indent + "    ");
+
+                if (tryStmt.FinallyBranch is not null)
+                {
+                    Console.WriteLine($"{indent}Finally:");
+                    PrintAst(tryStmt.FinallyBranch, indent + "    ");
+                }
+            }
         }
 
         public static void PrintAst(Expression expr, string indent = "")

@@ -214,6 +214,25 @@ fn conversionTest()
 	println("[1, 2] (stringified) =", toString([1, 2]));
 }
 
+fn tryCatchTest() {
+	try {
+		import math;
+
+		println("Try branch - before error");
+
+		# This will definitely throw an error
+		var absolute = math.abs(false);
+
+		println("Try branch - after error");
+	}
+	catch {
+		println("Catch branch");
+	}
+	finally {
+		println("Finally branch");
+	}
+}
+
 log("Variables", "Testing variable definition");
 variableTest();
 
@@ -246,5 +265,8 @@ stringModuleTest();
 
 log("Modules", "Testing random module");
 randomModuleTest();
+
+log("Tests", "Testing try/catch/finally");
+tryCatchTest();
 
 log("Tests", "Finished!");

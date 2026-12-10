@@ -132,6 +132,12 @@ namespace KTLang.Runtime
                 return;
             }
 
+            if (statement is TryStatement tryStatement)
+            {
+                ExecTryStatement(tryStatement);
+                return;
+            }
+
             throw new Exception($"Unknown statement type: {statement.GetType().Name}");
         }
 
@@ -374,6 +380,23 @@ namespace KTLang.Runtime
                 list.Push(Evaluate(value));
 
             return list;
+        }
+
+        private void ExecTryStatement(TryStatement tryStatement)
+        {
+            try
+            {
+                Execute(tryStatement.TryBranch);
+            }
+            catch (KTLangThrownException)
+            {
+                Execute(tryStatement.CatchBranch);
+            }
+            finally
+            {
+                if (tryStatement.FinallyBranch is not null)
+                    Execute(tryStatement.FinallyBranch);
+            }
         }
 
         private void ExecReturnStatement(ReturnStatement ret)
