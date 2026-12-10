@@ -388,9 +388,24 @@ namespace KTLang.Runtime
             {
                 Execute(tryStatement.TryBranch);
             }
-            catch (KTLangThrownException)
+            catch (KTLangThrownException kex)
             {
+                var env = new KTLangEnvironment(_env);
+
+                if (tryStatement.CatchVariable is not null)
+                {
+                    var name = tryStatement.CatchVariable?.RawString;
+
+                    if (!string.IsNullOrEmpty(name))
+                        env.Define(name, kex.Error, true);
+                }
+
+                var previousInterpreter = _env;
+                _env = env;
+
                 Execute(tryStatement.CatchBranch);
+
+                _env = previousInterpreter;
             }
             finally
             {

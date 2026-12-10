@@ -107,6 +107,12 @@ namespace KTLang.Parsing
             var tryBranch = Statement();
 
             Consume(TokenType.Catch, "Expected 'catch' after 'try'");
+
+            Token? catchVariable = null;
+
+            if (Peek().Type == TokenType.Identifier)
+                catchVariable = Advance();
+
             var catchBranch = Statement();
 
             Statement? finallyBranch = null;
@@ -114,7 +120,7 @@ namespace KTLang.Parsing
             if (Match(TokenType.Finally))
                 finallyBranch = Statement();
 
-            return new TryStatement(tryBranch, catchBranch, finallyBranch);
+            return new TryStatement(tryBranch, catchBranch, catchVariable, finallyBranch);
         }
 
         private ImportStatement Import()

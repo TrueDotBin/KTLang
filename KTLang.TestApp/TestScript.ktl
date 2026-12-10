@@ -225,8 +225,10 @@ fn tryCatchTest() {
 
 		println("Try branch - after error");
 	}
-	catch {
+	catch e {
 		println("Catch branch");
+		println("Error code:", e.code);
+		println("Error message:", e.message);
 	}
 	finally {
 		println("Finally branch");

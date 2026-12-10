@@ -81,7 +81,11 @@ namespace KTLang.TestApp
                 Console.WriteLine($"{indent}Try:");
                 PrintAst(tryStmt.TryBranch, indent + "    ");
 
-                Console.WriteLine($"{indent}Catch:");
+                if (tryStmt.CatchVariable is not null)
+                    Console.WriteLine($"{indent}Catch: {tryStmt.CatchVariable.RawString}");
+                else
+                    Console.WriteLine($"{indent}Catch:");
+
                 PrintAst(tryStmt.CatchBranch, indent + "    ");
 
                 if (tryStmt.FinallyBranch is not null)
