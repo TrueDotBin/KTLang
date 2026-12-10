@@ -10,6 +10,9 @@ namespace KTLang.Runtime.Types
     /// </summary>
     public sealed class KTLangArray : KTLangType
     {
+        /// <inheritdoc/>
+        public override string TypeName { get; } = "array";
+
         private readonly List<KTLangType?> _values = [];
 
         /// <summary>

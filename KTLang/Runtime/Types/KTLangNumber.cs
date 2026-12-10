@@ -10,6 +10,9 @@ namespace KTLang.Runtime.Types
     /// </summary>
     public sealed class KTLangNumber(double value) : KTLangType
     {
+        /// <inheritdoc/>
+        public override string TypeName { get; } = "number";
+
         /// <summary>
         /// The value of this number.
         /// </summary>

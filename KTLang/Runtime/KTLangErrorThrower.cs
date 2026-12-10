@@ -38,7 +38,7 @@ namespace KTLang.Runtime
                 var actualNames = new List<KTLangString>();
 
                 foreach (var item in actual)
-                    actualNames.Add(new KTLangString(item?.GetType().Name ?? "null"));
+                    actualNames.Add(new KTLangString(item?.TypeName ?? "null"));
 
                 var actualNamesString = actualNames.Select(s => s.Value);
                 var joined = string.Join(", ", actualNamesString);
@@ -57,7 +57,7 @@ namespace KTLang.Runtime
             /// </summary>
             public static KTLangThrownException TypeMismatch(string function, string expected, KTLangType? actual)
             {
-                var actualName = actual?.GetType().Name ?? "null";
+                var actualName = actual?.TypeName ?? "null";
 
                 var error = new KTLangError(ErrorCodes.Arg.TypeMismatch, $"Function '{function}' expected {expected} type, but got {actualName}");
                 error.Fields["function"] = new KTLangString(function);

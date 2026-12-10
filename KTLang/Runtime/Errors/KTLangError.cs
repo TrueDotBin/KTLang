@@ -10,6 +10,9 @@ namespace KTLang.Runtime.Errors
     /// </summary>
     public sealed class KTLangError(string code, string? message = null) : KTLangType
     {
+        /// <inheritdoc/>
+        public override string TypeName { get; } = "error";
+
         /// <summary>
         /// An identifier for the kind of error.
         /// </summary>

@@ -10,6 +10,9 @@ namespace KTLang.Runtime.Types
     /// </summary>
     public sealed class KTLangModuleType(KTLangModule module) : KTLangType
     {
+        /// <inheritdoc/>
+        public override string TypeName { get; } = "module";
+
         /// <summary>
         /// The module that should be treated as a type.
         /// </summary>

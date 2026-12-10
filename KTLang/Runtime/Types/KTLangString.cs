@@ -9,6 +9,9 @@ namespace KTLang.Runtime.Types
     /// </summary>
     public sealed class KTLangString(string value) : KTLangType
     {
+        /// <inheritdoc/>
+        public override string TypeName { get; } = "string";
+
         /// <summary>
         /// The value of this character sequence.
         /// </summary>
