@@ -10,6 +10,11 @@ namespace KTLang.Runtime.Types
     public abstract class KTLangType
     {
         /// <summary>
+        /// The language name of this type.
+        /// </summary>
+        public abstract string TypeName { get; }
+
+        /// <summary>
         /// Gets the value of a member.
         /// </summary>
         public virtual KTLangType? GetMember(string member)

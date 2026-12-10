@@ -15,6 +15,9 @@ namespace KTLang.Runtime.Types
     /// </summary>
     public sealed class KTLangFunction(FunctionExpression? function, KTLangEnvironment? closure) : KTLangType
     {
+        /// <inheritdoc/>
+        public override string TypeName { get; } = "function";
+
         /// <summary>
         /// The function's expression that gets resolved when the function is called.
         /// </summary>

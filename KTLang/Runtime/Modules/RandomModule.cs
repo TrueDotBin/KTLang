@@ -29,7 +29,7 @@ namespace KTLang.Runtime.Modules
         private KTLangNumber Seed(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 1)
-                throw KTLangExceptionHelper.MissingArguments("random.seed", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("random.seed", 1, args.Count);
 
             var first = args[0];
 
@@ -39,34 +39,34 @@ namespace KTLang.Runtime.Modules
                 return seed;
             }
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "random.seed",
                 "number",
-                first?.GetType().Name ?? "null"
+                first
             );
         }
 
         private KTLangNumber Next(List<KTLangType?> _, IHost __)
             => new(_rand.Next());
 
-        private KTLangNumber Range(List<KTLangType?> args, IHost _)
+        private KTLangType? Range(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 2)
-                throw KTLangExceptionHelper.MissingArguments("random.range", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("random.range", 2, args.Count);
 
             var first = args[0];
             var second = args[1];
 
             if (first is KTLangNumber min &&
                 second is KTLangNumber max)
-                return new(_rand.Next((int)min.Value, (int)max.Value + 1));
+                return new KTLangNumber(_rand.Next((int)min.Value, (int)max.Value + 1));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "random.range",
                 "two numbers",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
@@ -76,32 +76,32 @@ namespace KTLang.Runtime.Modules
         private KTLangType? Choice(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("random.choice", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("random.choice", 1, args.Count);
 
             var first = args.First();
 
             if (first is KTLangArray arr)
                 return arr.At(_rand.Next(0, (int)arr.GetLength().Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
-                "random.choice",
-                "array",
-                first?.GetType().Name ?? "null"
+                "random.choice", 
+                "array", 
+                first
             );
         }
 
         private KTLangType? Shuffle(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("random.shuffle", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("random.shuffle", 1, args.Count);
 
             var first = args.First();
 
             if (first is KTLangArray arr)
             {
                 var elements = arr.GetList().ToArray();
-                _rand.Shuffle<KTLangType?>(elements);
+                _rand.Shuffle(elements);
 
                 var outArr = new KTLangArray();
 
@@ -113,11 +113,11 @@ namespace KTLang.Runtime.Modules
                 return outArr;
             }
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "random.shuffle",
                 "array",
-                first?.GetType().Name ?? "null"
+                first
             );
         }
     }

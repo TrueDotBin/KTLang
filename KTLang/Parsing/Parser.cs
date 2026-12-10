@@ -87,6 +87,12 @@ namespace KTLang.Parsing
             if (Match(TokenType.If))
                 return If();
 
+            if (Match(TokenType.Try))
+                return Try();
+
+            if (Match(TokenType.Throw))
+                return Throw();
+
             if (Match(TokenType.While))
                 return While();
 
@@ -97,6 +103,35 @@ namespace KTLang.Parsing
                 return Return();
 
             return ExpressionStatement();
+        }
+
+        private ThrowStatement Throw()
+        {
+            var message = Expression();
+            Consume(TokenType.Semicolon, "Expected ';' after 'throw'");
+
+            return new ThrowStatement(message);
+        }
+
+        private TryStatement Try()
+        {
+            var tryBranch = Statement();
+
+            Consume(TokenType.Catch, "Expected 'catch' after 'try'");
+
+            Token? catchVariable = null;
+
+            if (Peek().Type == TokenType.Identifier)
+                catchVariable = Advance();
+
+            var catchBranch = Statement();
+
+            Statement? finallyBranch = null;
+
+            if (Match(TokenType.Finally))
+                finallyBranch = Statement();
+
+            return new TryStatement(tryBranch, catchBranch, catchVariable, finallyBranch);
         }
 
         private ImportStatement Import()

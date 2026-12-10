@@ -9,6 +9,9 @@ namespace KTLang.Runtime.Types
     /// </summary>
     public sealed class KTLangBoolean(bool value) : KTLangType
     {
+        /// <inheritdoc/>
+        public override string TypeName { get; } = "boolean";
+
         /// <summary>
         /// The value of this boolean.
         /// </summary>

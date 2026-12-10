@@ -32,7 +32,7 @@ namespace KTLang.Runtime.Modules
         private KTLangString Join(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("string.join", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.join", 1, args.Count);
 
             var first = args[0];
             var second = args.Count > 1 ? args[1] : new KTLangString(" ");
@@ -44,18 +44,18 @@ namespace KTLang.Runtime.Modules
                 return new(joined);
             }
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.join",
                 "an array, and optionally a second string",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private KTLangArray Split(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("string.split", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.split", 1, args.Count);
 
             var first = args[0];
             var second = args.Count > 1 ? args[1] : new KTLangString(" ");
@@ -74,18 +74,18 @@ namespace KTLang.Runtime.Modules
                 return arr;
             }
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.repeat",
                 "a string, and optionally a second string",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private KTLangString Repeat(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 2)
-                throw KTLangExceptionHelper.MissingArguments("string.repeat", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.repeat", 2, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -99,54 +99,54 @@ namespace KTLang.Runtime.Modules
                 return new(concat);
             }
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.repeat",
                 "a string and a number",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private KTLangString Upper(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("string.upper", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.upper", 1, args.Count);
 
             var first = args.First();
 
             if (first is KTLangString target)
                 return new(target.Value.ToUpperInvariant());
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.upper",
-                "a string",
-                first?.GetType().Name ?? "null"
+                "string",
+                first
             );
         }
 
         private KTLangString Lower(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("string.lower", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.lower", 1, args.Count);
 
             var first = args.First();
 
             if (first is KTLangString target)
                 return new(target.Value.ToLowerInvariant());
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.lower",
-                "a string",
-                first?.GetType().Name ?? "null"
+                "string",
+                first
             );
         }
 
         private KTLangString Trim(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("string.trim", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.trim", 1, args.Count);
 
             var first = args[0];
             var second = args.Count > 1 ? args[1] : new KTLangString(" ");
@@ -158,18 +158,18 @@ namespace KTLang.Runtime.Modules
                 return new(trimmed);
             }
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.trim",
-                "a string",
-                first?.GetType().Name ?? "null"
+                "string",
+                first
             );
         }
 
         private KTLangString Reverse(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("string.reverse", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.reverse", 1, args.Count);
 
             var first = args.First();
 
@@ -179,18 +179,18 @@ namespace KTLang.Runtime.Modules
                 return new(reversed);
             }
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.reverse",
-                "a string",
-                first?.GetType().Name ?? "null"
+                "string",
+                first
             );
         }
 
         private KTLangBoolean Contains(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 2)
-                throw KTLangExceptionHelper.MissingArguments("string.contains", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.contains", 2, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -199,18 +199,18 @@ namespace KTLang.Runtime.Modules
                 second is KTLangString value)
                 return new(target.Value.Contains(value.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.contains",
                 "two strings",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private KTLangBoolean EndsWith(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 2)
-                throw KTLangExceptionHelper.MissingArguments("string.endsWith", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.endsWith", 2, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -219,18 +219,18 @@ namespace KTLang.Runtime.Modules
                 second is KTLangString value)
                 return new(target.Value.EndsWith(value.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.endsWith",
                 "two strings",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private KTLangBoolean StartsWith(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 2)
-                throw KTLangExceptionHelper.MissingArguments("string.startsWith", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.startsWith", 2, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -239,18 +239,18 @@ namespace KTLang.Runtime.Modules
                 second is KTLangString value)
                 return new(target.Value.StartsWith(value.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.startsWith",
                 "two strings",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private KTLangString Replace(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 3)
-                throw KTLangExceptionHelper.MissingArguments("string.replace", 3, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("string.replace", 3, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -261,11 +261,11 @@ namespace KTLang.Runtime.Modules
                 third is KTLangString newStr)
                 return new(target.Value.Replace(oldStr.Value, newStr.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "string.replace",
                 "three strings",
-                $"{first?.GetType().Name ?? "null"}, {second?.GetType().Name ?? "null"}, and {third?.GetType().Name ?? "null"}"
+                first, second, third
             );
         }
     }

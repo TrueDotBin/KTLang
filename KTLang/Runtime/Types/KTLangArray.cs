@@ -10,7 +10,26 @@ namespace KTLang.Runtime.Types
     /// </summary>
     public sealed class KTLangArray : KTLangType
     {
+        /// <inheritdoc/>
+        public override string TypeName { get; } = "array";
+
         private readonly List<KTLangType?> _values = [];
+
+        /// <summary>
+        /// Creates a new empty list of values.
+        /// </summary>
+        public KTLangArray()
+        {
+            _values = [];
+        }
+
+        /// <summary>
+        /// Creates a new list of values from an enumerable collection.
+        /// </summary>
+        public KTLangArray(params IEnumerable<KTLangType?> values)
+        {
+            _values = values.ToList();
+        }
 
         /// <summary>
         /// Gets the length of this array.
@@ -79,7 +98,7 @@ namespace KTLang.Runtime.Types
             return member switch
             {
                 "length" => GetLength(),
-                _ => throw new Exception($"Invalid member name '{member}'")
+                _ => base.GetMember(member)
             };
         }
 
@@ -120,7 +139,7 @@ namespace KTLang.Runtime.Types
                     return null;
 
                 default:
-                    throw new Exception($"Invalid method name '{method}'");
+                    return base.CallMethod(_, method, args, __);
             }
         }
     }

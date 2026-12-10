@@ -37,97 +37,97 @@ namespace KTLang.Runtime.Modules
         private static KTLangNumber SquareRoot(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("math.sqrt", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.sqrt", 1, args.Count);
 
             var first = args.First();
 
             if (first is KTLangNumber number)
                 return new(Math.Sqrt(number.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.sqrti",
                 "number",
-                first?.GetType().Name ?? "null"
+                first
             );
         }
 
         private static KTLangNumber Absolute(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("math.abs", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.abs", 1, args.Count);
 
             var first = args.First();
 
             if (first is KTLangNumber number)
                 return new(Math.Abs(number.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.abs",
                 "number",
-                first?.GetType().Name ?? "null"
+                first
             );
         }
 
         private static KTLangNumber Floor(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("math.floor", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.floor", 1, args.Count);
 
             var first = args.First();
 
             if (first is KTLangNumber number)
                 return new(Math.Floor(number.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.floor",
                 "number",
-                first?.GetType().Name ?? "null"
+                first
             );
         }
 
         private static KTLangNumber Ceiling(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("math.ceil", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.ceil", 1, args.Count);
 
             var first = args.First();
 
             if (first is KTLangNumber number)
                 return new(Math.Ceiling(number.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.ceil",
                 "number",
-                first?.GetType().Name ?? "null"
+                first
             );
         }
 
         private static KTLangNumber Round(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("math.round", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.round", 2, args.Count);
 
             var first = args.First();
 
             if (first is KTLangNumber number)
                 return new(Math.Round(number.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.round",
                 "number",
-                first?.GetType().Name ?? "null"
+                first
             );
         }
 
         private static KTLangNumber Power(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 2)
-                throw KTLangExceptionHelper.MissingArguments("math.pow", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.pow", 2, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -135,18 +135,18 @@ namespace KTLang.Runtime.Modules
             if (first is KTLangNumber firstNum && second is KTLangNumber power)
                 return new(Math.Pow(firstNum.Value, power.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.pow",
                 "two numbers",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private static KTLangNumber Min(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 2)
-                throw KTLangExceptionHelper.MissingArguments("math.min", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.min", 2, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -154,18 +154,18 @@ namespace KTLang.Runtime.Modules
             if (first is KTLangNumber firstNum && second is KTLangNumber secondNum)
                 return new(Math.Min(firstNum.Value, secondNum.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.min",
                 "two numbers",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private static KTLangNumber Max(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 2)
-                throw KTLangExceptionHelper.MissingArguments("math.max", 2, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.max", 2, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -173,18 +173,18 @@ namespace KTLang.Runtime.Modules
             if (first is KTLangNumber firstNum && second is KTLangNumber secondNum)
                 return new(Math.Max(firstNum.Value, secondNum.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.max",
                 "two numbers",
-                $"{first?.GetType().Name ?? "null"} and {second?.GetType().Name ?? "null"}"
+                first, second
             );
         }
 
         private static KTLangNumber Clamp(List<KTLangType?> args, IHost _)
         {
             if (args.Count < 3)
-                throw KTLangExceptionHelper.MissingArguments("math.clamp", 3, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("math.clamp", 3, args.Count);
 
             var first = args[0];
             var second = args[1];
@@ -193,11 +193,11 @@ namespace KTLang.Runtime.Modules
             if (first is KTLangNumber firstNum && second is KTLangNumber min && third is KTLangNumber max)
                 return new(Math.Clamp(firstNum.Value, min.Value, max.Value));
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "math.clamp",
                 "three numbers",
-                $"{first?.GetType().Name ?? "null"}, {second?.GetType().Name ?? "null"} and {third?.GetType().Name ?? "null"}"
+                first, second, third
             );
         }
     }

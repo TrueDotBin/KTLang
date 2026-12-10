@@ -39,7 +39,7 @@ namespace KTLang.Builtins
         public static KTLangType? ToStr(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("toString", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("toString", 1, args.Count);
 
             var first = args.First();
             var stringified = first?.ToString();
@@ -56,7 +56,7 @@ namespace KTLang.Builtins
         public static KTLangType? ToNum(List<KTLangType?> args, IHost _)
         {
             if (args.Count == 0)
-                throw KTLangExceptionHelper.MissingArguments("toNumber", 1, args.Count);
+                throw KTLangErrorThrower.Arg.Missing("toNumber", 1, args.Count);
 
             var first = args.First();
 
@@ -68,11 +68,11 @@ namespace KTLang.Builtins
                 throw new Exception("Failed to convert string to number");
             }
 
-            throw KTLangExceptionHelper.InvalidArgumentType
+            throw KTLangErrorThrower.Arg.TypeMismatch
             (
                 "toNumber",
                 "string",
-                first?.GetType().Name ?? "null"
+                first
             );
         }
     }

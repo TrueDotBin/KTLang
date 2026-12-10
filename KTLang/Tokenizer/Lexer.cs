@@ -27,7 +27,11 @@ namespace KTLang.Tokenizer
             { "true", TokenType.True },
             { "false", TokenType.False },
             { "while", TokenType.While },
-            { "import", TokenType.Import }
+            { "import", TokenType.Import },
+            { "try", TokenType.Try },
+            { "catch", TokenType.Catch },
+            { "finally", TokenType.Finally },
+            { "throw", TokenType.Throw }
         };
 
         /// <summary>
