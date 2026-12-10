@@ -1,4 +1,5 @@
-﻿using KTLang.Parsing;
+﻿using KTLang.Exceptions;
+using KTLang.Parsing;
 using KTLang.Runtime;
 using KTLang.Tokenizer;
 using System;
@@ -70,6 +71,21 @@ namespace KTLang.Cli
                 try
                 {
                     RunLine(input, interpreter);
+                }
+                catch (KTLangThrownException kex)
+                {
+                    Console.Error.WriteLine(kex.Message);
+
+                    if (kex.Error.Fields.Count > 0)
+                    {
+                        Console.Error.WriteLine();
+                        Console.Error.WriteLine($"Fields:");
+
+                        foreach (var field in kex.Error.Fields)
+                        {
+                            Console.Error.WriteLine($"\t{field.Key}: {field.Value}");
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
