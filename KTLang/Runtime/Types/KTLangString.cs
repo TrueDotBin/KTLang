@@ -52,7 +52,7 @@ namespace KTLang.Runtime.Types
             return member switch
             {
                 "length" => GetLength(),
-                _ => throw new Exception($"Invalid member name '{member}'")
+                _ => base.GetMember(member)
             };
         }
     }

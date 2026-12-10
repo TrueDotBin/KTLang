@@ -20,12 +20,28 @@ namespace KTLang.Runtime.Errors
         /// </summary>
         public string? Message { get; } = message;
 
+        /// <summary>
+        /// Structured data specific to the error kind.
+        /// </summary>
+        public Dictionary<string, KTLangType> Fields { get; set; } = [];
+
         /// <inheritdoc/>
-        public override KTLangType? GetMember(string member) => member switch
+        public override KTLangType? GetMember(string member)
         {
-            "code" => new KTLangString(Code),
-            "message" => new KTLangString(Message ?? Code),
-            _ => base.GetMember(member)
-        };
+            switch (member)
+            {
+                case "code":
+                    return new KTLangString(Code);
+
+                case "message":
+                    return new KTLangString(Message ?? Code);
+
+                default:
+                    if (!Fields.TryGetValue(member, out var field))
+                        return base.GetMember(member);
+
+                    return field;
+            }
+        }
     }
 }
