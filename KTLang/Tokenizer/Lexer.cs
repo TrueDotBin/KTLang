@@ -30,7 +30,8 @@ namespace KTLang.Tokenizer
             { "import", TokenType.Import },
             { "try", TokenType.Try },
             { "catch", TokenType.Catch },
-            { "finally", TokenType.Finally }
+            { "finally", TokenType.Finally },
+            { "throw", TokenType.Throw }
         };
 
         /// <summary>

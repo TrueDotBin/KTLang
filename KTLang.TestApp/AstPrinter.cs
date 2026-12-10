@@ -94,6 +94,11 @@ namespace KTLang.TestApp
                     PrintAst(tryStmt.FinallyBranch, indent + "    ");
                 }
             }
+            else if (stmt is ThrowStatement throwStmt)
+            {
+                Console.WriteLine($"{indent}Throw:");
+                PrintAst(throwStmt.Message, indent + "    ");
+            }
         }
 
         public static void PrintAst(Expression expr, string indent = "")

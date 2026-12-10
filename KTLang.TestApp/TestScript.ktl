@@ -233,6 +233,13 @@ fn tryCatchTest() {
 	finally {
 		println("Finally branch");
 	}
+
+	try {
+		throw "Custom throw statement";
+	}
+	catch e {
+		println("Caught custom throw statement:", e.message);
+	}
 }
 
 log("Variables", "Testing variable definition");

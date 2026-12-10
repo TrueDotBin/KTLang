@@ -149,7 +149,7 @@ namespace KTLang.Tokenizer
         If, Else,
         While,
         Fn, Return,
-        Try, Catch, Finally,
+        Try, Catch, Finally, Throw,
 
         /// <summary>
         /// The end of the file.

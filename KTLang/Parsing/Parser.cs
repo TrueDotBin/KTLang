@@ -90,6 +90,9 @@ namespace KTLang.Parsing
             if (Match(TokenType.Try))
                 return Try();
 
+            if (Match(TokenType.Throw))
+                return Throw();
+
             if (Match(TokenType.While))
                 return While();
 
@@ -100,6 +103,14 @@ namespace KTLang.Parsing
                 return Return();
 
             return ExpressionStatement();
+        }
+
+        private ThrowStatement Throw()
+        {
+            var message = Expression();
+            Consume(TokenType.Semicolon, "Expected ';' after 'throw'");
+
+            return new ThrowStatement(message);
         }
 
         private TryStatement Try()

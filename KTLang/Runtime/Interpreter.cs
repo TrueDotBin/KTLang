@@ -2,6 +2,7 @@
 using KTLang.Exceptions;
 using KTLang.Nodes.Expressions;
 using KTLang.Nodes.Statements;
+using KTLang.Runtime.Errors;
 using KTLang.Runtime.Modules;
 using KTLang.Runtime.Types;
 using KTLang.Tokenizer;
@@ -135,6 +136,12 @@ namespace KTLang.Runtime
             if (statement is TryStatement tryStatement)
             {
                 ExecTryStatement(tryStatement);
+                return;
+            }
+
+            if (statement is ThrowStatement throwStatement)
+            {
+                ExecThrowStatement(throwStatement);
                 return;
             }
 
@@ -380,6 +387,17 @@ namespace KTLang.Runtime
                 list.Push(Evaluate(value));
 
             return list;
+        }
+
+        private void ExecThrowStatement(ThrowStatement throwStatement)
+        {
+            var value = Evaluate(throwStatement.Message);
+
+            if (value is not KTLangString msg)
+                throw new Exception("Cannot set message to non-string type");
+
+            var error = new KTLangError(ErrorCodes.Custom, msg.Value);
+            throw new KTLangThrownException(error);
         }
 
         private void ExecTryStatement(TryStatement tryStatement)

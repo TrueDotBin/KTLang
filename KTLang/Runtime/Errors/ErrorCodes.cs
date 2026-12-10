@@ -10,6 +10,11 @@ namespace KTLang.Runtime.Errors
     public static class ErrorCodes
     {
         /// <summary>
+        /// Indicates that a script has called <c>throw</c>.
+        /// </summary>
+        public const string Custom = "custom";
+
+        /// <summary>
         /// Argument errors.
         /// </summary>
         public static class Arg
